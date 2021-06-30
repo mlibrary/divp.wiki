@@ -62,12 +62,6 @@ The shell scripts `{process.sh, query.sh, shipments.sh}` should hide the slight 
 /l1/dev/moseshll/rsvp/query.sh /path/to/shipment/to/query
 ```
 
-Real example:
-```
-cd /l1/dev/moseshll/rsvp
-.query.sh ../dcu_examples/ark+\=28722\=h2280530x
-```
-
 ## Next Steps
 * Vendor Validation (https://tools.lib.umich.edu/confluence/display/DCC/Vendor+shipment+processing)
 
