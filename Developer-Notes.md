@@ -1,7 +1,7 @@
 ## Major Classes
 * Shipment (`lib/processor.rb`)
 _Note: internal details of this class are in flux as we work toward DLXS support._
-Responsible for the part of the filesystem that encompasses a "shipment" of works that occupy a chunk of the filesystem. This class is responsible for creating and populating a `source/` directory with an original copy of the shipment's contents. Inside the shipment there are "barcodes" (directories, or sequences of directories in the case of DLXS shipments, or indeed any  scheme that can be translated bidirectionally between filesystem objects and volume identifiers). The `Shipment` class can also create temporary directories on behalf stages that need a place for file conversion intermediates.
+Responsible for the part of the filesystem that encompasses a "shipment" of works that occupy a chunk of the filesystem. This class is responsible for creating and populating a `source/` directory with an original copy of the shipment's contents. Inside the shipment there are "barcodes" (directories, or sequences of directories in the case of DLXS shipments, or indeed any  scheme that can be translated bidirectionally between filesystem objects and volume identifiers). The `Shipment` class can also create temporary directories on behalf of stages that need a place for file conversion intermediates.
 
 `shipment.metadata` is a Hash mainly used for recording fixity data.
 
@@ -11,6 +11,9 @@ It then creates the stages indicated by its configuration file(s) and command-li
 
 * Stage (`lib/stage.rb` with subclasses in `lib/stage/`)
 A discrete unit of work in processing workflow. `Stage` is meant to be subclassed. The main entry point is the `run!` method which does setup and in turn calls the `run` method required of subclasses. `Stage` provides a `Shipment` (and various wrappers around `Shipment` methods) to subclasses, as well as a `ProgressBar` instance.
+
+## `status.json`
+`Processor` creates this file at the top level of the shipment. The `Shipment` (mainly for its fixity metadata) and ordered list of `Stage`s are serialized here. If any stages have encountered errors in the course of running against the shipment, they are saved as part of the object.
 
 ## Stages
 ### Preflight
