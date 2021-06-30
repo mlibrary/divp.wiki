@@ -12,6 +12,12 @@ It then creates the stages indicated by its configuration file(s) and command-li
 * Stage (`lib/stage.rb` with subclasses in `lib/stage/`)
 A discrete unit of work in processing workflow. `Stage` is meant to be subclassed. The main entry point is the `run!` method which does setup and in turn calls the `run` method required of subclasses. `Stage` provides a `Shipment` (and various wrappers around `Shipment` methods) to subclasses, as well as a `ProgressBar` instance.
 
+* Config (`lib/config.rb`)
+Handles merging command-line options and YAML config files.
+
+* Agenda (`lib/agenda.rb`)
+A list of barcodes to processed, as well as a list of stages to be run. Created by `Processor` and updated each time a stage is run. If an error is encountered for a particular barcode, that barcode is removed from the agenda for subsequent stages. Instances are typically initialized with "everything"; however, in cases where there have been errors detected, only barcodes that have had fixity changes in the `source/` directory (that is, some problem has been corrected) will be added to the agenda for reprocessing. A failed shipment with no updated files will produce an empty agenda and do essentially nothing.
+
 ## `status.json`
 `Processor` creates this file at the top level of the shipment. The `Shipment` (mainly for its fixity metadata) and ordered list of `Stage`s are serialized here. If any stages have encountered errors in the course of running against the shipment, they are saved as part of the object.
 
