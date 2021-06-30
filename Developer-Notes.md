@@ -13,7 +13,7 @@ It then creates the stages indicated by its configuration file(s) and command-li
 A discrete unit of work in processing workflow. `Stage` is meant to be subclassed. The main entry point is the `run!` method which does setup and in turn calls the `run` method required of subclasses. `Stage` provides a `Shipment` (and various wrappers around `Shipment` methods) to subclasses, as well as a `ProgressBar` instance.
 
 ## Stages
-# Preflight
+### Preflight
 It’s this stage’s responsibility for creating and populating the source directory -- if it doesn’t exist already -- to store image masters. This is the first step in the process.
 Make sure TIFF files conform to 8.3 lowercase convention, e.g., “00000001.tif”
 Warn/remove Thumbs.db and .DS_Store files
@@ -22,17 +22,17 @@ Run Luhn check on all barcode directories (TODO: make a test case for non-numeri
 There must be at least one barcode directory, and each must contain one or more files. A barcode directory must not contain any directories.
 We can call tiffinfo here and store the value (either the whole output or fields of interest) for later use by tagging stages or in a UI, especially if we want to do something more elegant with scanner/software tagging/display.
 
-# Pagination Check
+### Pagination Check
 Detect skipped and (shouldn’t happen) duplicate pagination. May need to have a way to skip a stage like this -- or some part of its behavior -- for processing single-page replacements. Something like --disable pagination-check on the command line.
 
-# Tagger
+### Tagger
 * Sets 274 orientation (set to ‘1’) and 315 artist (sets to `dcu`) tags by default.
 * Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. 
 
-* Compressor
+### Compressor
 Ruby derivative of `process-tiffs.sh`
 
-# Postflight
+### Postflight
 * JHOVE validation via Perl, using path to `/l/local/feed/bin/validate_images.pl in config/config.yml`
 * Check barcode list against list in metadata to make sure nothing was deleted in the course of processing.
 * Fixity check with SHA checksums of each file in `shipment_directory/source` against shipment metadata (from Preflight) for added/removed/modified source files.
@@ -53,8 +53,6 @@ cd /l1/dev/moseshll/rsvp
 .query.sh ../dcu_examples/ark+\=28722\=h2280530x
 
 ## Next Steps
-
-
 * Vendor Validation (https://tools.lib.umich.edu/confluence/display/DCC/Vendor+shipment+processing)
 
 The first script selects 10% of images for visual QC and copies everything to a second validation directory. I think this can be left as-is for now.
