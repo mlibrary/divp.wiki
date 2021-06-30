@@ -30,7 +30,7 @@ Detect skipped and (shouldn’t happen) duplicate pagination. May need to have a
 
 ### Tagger
 * Sets 274 orientation (set to ‘1’) and 315 artist (sets to `dcu`) tags by default.
-* Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. 
+* Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 ### Compressor
 Ruby derivative of `process-tiffs.sh`
