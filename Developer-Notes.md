@@ -49,17 +49,17 @@ Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This 
 
 ## Testing
 The test directory contains a Ruby Minitest suite. `test_helper.rb` contains a facility for creating test shipments based on a simple minilanguage using minimal TIFF and JP2 fixtures.
-
-`bundle exec rake test`
-`bundle exec rubocop`
-
+```
+> bundle exec rake test
+> bundle exec rubocop
+```
 ### Running on `tang`
 The repo on tang is now checked out from GitHub and will be kept synchronized when updates are merged in.
 
 The shell scripts `{process.sh, query.sh, shipments.sh}` should hide the slight complexity of using Bundler from outside the RSVP directory. You should be able to call them from anywhere. Thus…
 ```
-/l1/dev/moseshll/rsvp/process.sh /path/to/shipment/to/process
-/l1/dev/moseshll/rsvp/query.sh /path/to/shipment/to/query
+> /l1/dev/moseshll/rsvp/process.sh /path/to/shipment/to/process
+> /l1/dev/moseshll/rsvp/query.sh /path/to/shipment/to/query
 ```
 
 ## Next Steps
