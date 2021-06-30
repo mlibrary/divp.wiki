@@ -35,6 +35,7 @@ We can call tiffinfo here and store the value (either the whole output or fields
 Detect skipped and (shouldn’t happen) duplicate pagination. May need to have a way to skip a stage like this -- or some part of its behavior -- for processing single-page replacements. Something like --disable pagination-check on the command line.
 
 ### Tagger
+Uses the external `tiffset` program to add metadata to all TIFF files in the shipment.
 * Sets 274 orientation (set to ‘1’) and 315 artist (sets to `dcu`) tags by default.
 * Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
