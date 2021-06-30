@@ -40,27 +40,33 @@ Uses the external `tiffset` program to add metadata to all TIFF files in the shi
 * Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 ### Compressor
-Ruby derivative of `process-tiffs.sh`
+Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
 ### Postflight
-* JHOVE validation via Perl, using path to `/l/local/feed/bin/validate_images.pl in config/config.yml`
+* JHOVE validation by means of the Perl script pointed at by configuration key `feed_validate_script`.
 * Check barcode list against list in metadata to make sure nothing was deleted in the course of processing.
 * Fixity check with SHA checksums of each file in `shipment_directory/source` against shipment metadata (from Preflight) for added/removed/modified source files.
 
 ## Testing
-The test directory contains a Ruby Minitest suite. test_helper.rb contains a facility for creating test shipment directories based on a simple minilanguage using TIFF and fixtures for the actual content. Code coverage is currently about 95% at time of writing.
+The test directory contains a Ruby Minitest suite. `test_helper.rb` contains a facility for creating test shipments based on a simple minilanguage using minimal TIFF and JP2 fixtures.
 
-### Testing on tang
+`bundle exec rake test`
+`bundle exec rubocop`
+
+### Running on `tang`
 The repo on tang is now checked out from GitHub and will be kept synchronized when updates are merged in.
 
-There are two shell scripts, /l1/dev/moseshll/rsvp/{process.sh, query.sh}, that should hide the slight complexity of using bundler with the Ruby scripts. You should be able to call them from anywhere. query.sh is a wrapper around the query command, and process.sh wraps process. (I will be adding the .rb extension soon in an update so they get added to the testsuite automatically.) Thus…
-
+The shell scripts `{process.sh, query.sh, shipments.sh}` should hide the slight complexity of using Bundler from outside the RSVP directory. You should be able to call them from anywhere. Thus…
+```
 /l1/dev/moseshll/rsvp/process.sh /path/to/shipment/to/process
 /l1/dev/moseshll/rsvp/query.sh /path/to/shipment/to/query
+```
 
 Real example:
+```
 cd /l1/dev/moseshll/rsvp
 .query.sh ../dcu_examples/ark+\=28722\=h2280530x
+```
 
 ## Next Steps
 * Vendor Validation (https://tools.lib.umich.edu/confluence/display/DCC/Vendor+shipment+processing)
