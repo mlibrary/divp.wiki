@@ -44,9 +44,4 @@ Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This 
 * Checks `shipment.metadata[:initial_barcodes]` objid list to make sure nothing was deleted in the course of processing.
 * Runs fixity check with SHA checksums of each file in `source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
 
-## Testing
-The test directory contains a Ruby Minitest suite. `test/test_shipment.rb` contains a facility for creating test shipments based on a simple minilanguage using minimal TIFF and JP2 fixtures.
-```
-> bundle exec rake test
-> bundle exec rubocop
-```
+
