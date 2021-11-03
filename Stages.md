@@ -17,7 +17,8 @@ Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all T
 # Compressor
 Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
-# DLXSCompressor (only with `--config-profile=dlxs`)
+# DLXSCompressor
+Note: this stage is only run when invoked with `--config-profile=dlxs`.
 Further compresses JP2 files into bitonal TIFFs and renames JP2s with a "p" prefix.
 
 # Postflight
