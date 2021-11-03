@@ -14,58 +14,42 @@ It then creates the stages indicated by its configuration file(s) and command-li
 A discrete unit of work in processing workflow. `Stage` is meant to be subclassed. The main entry point is the `run!` method which does setup and in turn calls the `run` method required of subclasses. `Stage` provides a `Shipment` (and various wrappers around `Shipment` methods) to subclasses, as well as a `ProgressBar` instance.
 
 * Config (`lib/config.rb`)
-Handles merging command-line options and YAML config files. Exposes a Hash-style interface to a data structure merged from config files and command-line options.
+Handles merging command-line options and YAML config files. Exposes a Hash-style interface to a data structure merged from config files and command-line options. The Ruby source file has an in-depth description of the class, which will not be reproduced here.
 
 * Agenda (`lib/agenda.rb`)
-A list of objids to processed, as well as a list of stages to be run. Created by `Processor` and updated each time a stage is run. If an error is encountered for a particular objid, that objid is removed from the agenda for subsequent stages. Instances are typically initialized with "everything"; however, in cases where there have been errors detected, only objids that have had fixity changes in the `source/` directory (that is, some problem has been corrected) are added to the agenda for reprocessing. A failed shipment with no updated files will produce an empty agenda and do essentially nothing.
+A list of objids to be processed, as well as a list of stages to be run. Created by `Processor` and updated each time a stage is run. If an error is encountered for a particular objid, that objid is removed from the agenda for subsequent stages. Instances are typically initialized with "everything"; however, when a previous run detected an error (and recorded it in `status.json`), only objids that have had fixity changes in the `source/` directory (that is, some problem has presumably been corrected) are added to the agenda for reprocessing. A failed shipment with no updated files will produce an empty agenda and do essentially nothing.
 
 ## `status.json`
-`Processor` creates this file at the top level of the shipment. The `Shipment` (mainly for its fixity metadata) and ordered list of `Stage`s are serialized here. If any stages have encountered errors in the course of running against the shipment, they are saved as part of the object. The `Config` instance used for running the workflow is also serialized into this file (to eliminate the need for particular command-line options when re-running or when using the `query.sh` program.)
+`Processor` creates this file at the top level of the shipment. The `Shipment` (mainly for its fixity metadata) and ordered list of `Stage`s are serialized here. If any stages have encountered errors in the course of running against the shipment, they are saved as part of the object. The `Config` instance used for running the workflow is also serialized into this file (to eliminate the need for particular command-line options when re-running or when using the `bin/query` program.)
 
 ## Stages
 ### Preflight
-* Creating and populate `source` directory -- if it doesn’t exist already -- for image masters.
-* Make sure TIFF files conform to 8.3 lowercase convention, e.g., “00000001.tif”
-* Warn/remove `Thumbs.db` and `.DS_Store files`
-* Error on any other type of file except `status.json`
-* Run well-formedness check on object ids (for non-DLXS objects this is a Luhn check)
-* There must be at least one object directory, and each must contain one or more files.
+* Verifies that the shipment contains at least one objid and records objids in `shipment.metadata[:initial_barcodes]`
+* Iterates non-directory files at the shipment's top level and deals with those that can be ignored or deleted, anything else causes an error.
+* Run well-formedness check on each objid (for non-DLXS objects this is a Luhn check).
+* Iterates each objid directory checking for unknown (non-ignorable, non-deletable, non-image) files or directories. TIFF and JP2 files must conform to 8.3 lowercase naming convention.
+* Bails out if an error is detected at this point.
+* Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
 ### Pagination Check
 Detect skipped and (shouldn’t happen) duplicate pagination.
 
 ### Tagger
 Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all TIFF files in the shipment.
-* Sets 274 orientation (set to ‘1’) and 315 artist (sets to `dcu`) tags by default.
-* Supports options like `--tagger-scanner=copibookv` and `--tagger-software=limb` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
+* Sets 274 orientation (set to `1`) and 315 artist (sets to `dcu`) tags by default.
+* Supports options like `--tagger-scanner=X` and `--tagger-software=X` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 ### Compressor
 Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
 ### Postflight
-* JHOVE validation by means of the Perl script pointed at by configuration key `feed_validate_script`.
-* Check objid list against list in metadata to make sure nothing was deleted in the course of processing.
-* Fixity check with SHA checksums of each file in `shipment_directory/source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
+* Runs JHOVE against each objid (config key `feed_validate_script` points to the Perl code in the [HathiTrust `feed` repo](https://github.com/hathitrust/feed)).
+* Checks `shipment.metadata[:initial_barcodes]` objid list to make sure nothing was deleted in the course of processing.
+* Runs fixity check with SHA checksums of each file in `source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
 
 ## Testing
-The test directory contains a Ruby Minitest suite. `test_helper.rb` contains a facility for creating test shipments based on a simple minilanguage using minimal TIFF and JP2 fixtures.
+The test directory contains a Ruby Minitest suite. `test/test_shipment.rb` contains a facility for creating test shipments based on a simple minilanguage using minimal TIFF and JP2 fixtures.
 ```
 > bundle exec rake test
 > bundle exec rubocop
 ```
-
-### Running on `tang`
-The shell scripts `{process.sh, query.sh, shipments.sh}` should hide the slight complexity of using Bundler from outside the RSVP directory. You should be able to call them from anywhere. Thus…
-```
-> /l1/dev/moseshll/rsvp/process.sh /path/to/shipment/to/process
-> /l1/dev/moseshll/rsvp/query.sh /path/to/shipment/to/query
-```
-
-## Next Steps
-Vendor Validation (https://tools.lib.umich.edu/confluence/display/DCC/Vendor+shipment+processing)
-
-The first script selects 10% of images for visual QC and copies everything to a second validation directory. I think this can be left as-is for now.
-
-The second script updates date time metadata format (this functionality is no longer needed, as the vendor specs have been updated) and runs jhove validation to make sure that images (compressed tiffs and jp2s) conform to ingest specs.
-
-It would be helpful for this second script to output to the same type of status file as in-house image processing, for tracking purposes.
