@@ -6,6 +6,9 @@
 * Bails out if an error is detected at this point.
 * Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
+# Image Validator
+Iterates all TIFF and JP2 files in the shipment, making sure bits per sample, samples per pixel, and resolution are according to spec.
+
 # Pagination Check
 Detect skipped and (shouldn’t happen) duplicate pagination.
 
