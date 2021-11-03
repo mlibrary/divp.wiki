@@ -19,9 +19,6 @@ Handles merging command-line options and YAML config files. Exposes a Hash-style
 * Agenda (`lib/agenda.rb`)
 A list of objids to be processed, as well as a list of stages to be run. Created by `Processor` and updated each time a stage is run. If an error is encountered for a particular objid, that objid is removed from the agenda for subsequent stages. Instances are typically initialized with "everything"; however, when a previous run detected an error (and recorded it in `status.json`), only objids that have had fixity changes in the `source/` directory (that is, some problem has presumably been corrected) are added to the agenda for reprocessing. A failed shipment with no updated files will produce an empty agenda and do essentially nothing.
 
-## `status.json`
-`Processor` creates this file at the top level of the shipment. The `Shipment` (mainly for its fixity metadata) and ordered list of `Stage`s are serialized here. If any stages have encountered errors in the course of running against the shipment, they are saved as part of the object. The `Config` instance used for running the workflow is also serialized into this file (to eliminate the need for particular command-line options when re-running or when using the `bin/query` program.)
-
 ## Stages
 ### Preflight
 * Verifies that the shipment contains at least one objid and records objids in `shipment.metadata[:initial_barcodes]`
