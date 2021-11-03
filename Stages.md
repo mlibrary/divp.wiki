@@ -18,7 +18,7 @@ Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all T
 * Supports options like `--tagger-scanner=X` and `--tagger-software=X` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 # Compressor
-Compresses bitonal TIFF files and converts contone TIFF files to JPEG2000. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
+Compresses bitonal TIFF files and converts contone TIFF files to JP2. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
 # DLXSCompressor
 Note: this stage is only run when invoked with `--config-profile=dlxs`.
