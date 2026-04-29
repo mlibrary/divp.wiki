@@ -12,18 +12,17 @@ Iterates all TIFF and JP2 files in the shipment, making sure bits per sample, sa
 Detect skipped and (shouldn’t happen) duplicate pagination.
 
 # Create Source Directory
-This is only for the non-vendor configs.
-* Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
+This is only for the non-vendor configs. It Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
 # Tagger
 This is only for the non-vendor configs.
-Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all TIFF files in the shipment.
+
+It uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all TIFF files in the shipment.
 * Sets 274 orientation (set to `1`) and 315 artist (sets to `dcu`) tags by default.
 * Supports options like `--tagger-scanner=X` and `--tagger-software=X` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 # Compressor
-This is only for the non-vendor configs.
-Compresses bitonal TIFF files and converts contone TIFF files to JP2. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
+This is only for the non-vendor configs. It compresses bitonal TIFF files and converts contone TIFF files to JP2. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
 # DLXSCompressor
 Note: this stage is only run when invoked with `--config-profile=dlxs`.
