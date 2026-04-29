@@ -40,4 +40,4 @@ This is only for the non-vendor configs. It creates `checksum.md5` files for the
 This is only for the vendor config. It verifies that the `checksum.md5` file in the item directory is correct for the images in the directory.
 
 # GenerateQC
-This is only for the vendor config. It copies a random set of 10 images (or all images if it's less than 10) to the QC folder in the QC_DIR environment variable.
+This is only for the vendor config. It copies a random 10% set of images(or all images if it's less than 10, or at 10 images if 10% would be less than 10) to the QC folder in the QC_DIR environment variable.
