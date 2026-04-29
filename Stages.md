@@ -32,7 +32,7 @@ Further compresses JP2 files into bitonal TIFFs and renames JP2s with a "p" pref
 * Runs fixity check with SHA checksums of each file in `source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
 
 # GenerateChecksums
-This takes creates `checksum.md5` files for the files in the Item directory
+This is only for the process config. It creates `checksum.md5` files for the files in the Item directory
 
 # ChecksumCheck
 This is only for the vendor config. It verifies that the `checksum.md5` file in the item directory is correct for the images in the directory.
