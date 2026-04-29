@@ -12,14 +12,17 @@ Iterates all TIFF and JP2 files in the shipment, making sure bits per sample, sa
 Detect skipped and (shouldn’t happen) duplicate pagination.
 
 # Create Source Directory
+This is only for the non-vendor configs.
 * Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
 # Tagger
+This is only for the non-vendor configs.
 Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all TIFF files in the shipment.
 * Sets 274 orientation (set to `1`) and 315 artist (sets to `dcu`) tags by default.
 * Supports options like `--tagger-scanner=X` and `--tagger-software=X` for further customization. See `lib/tag_data.rb` for a complete list of artist/make/model/software codes.
 
 # Compressor
+This is only for the non-vendor configs.
 Compresses bitonal TIFF files and converts contone TIFF files to JP2. This is a complex class with heavy reliance on third-party executables: `tiffinfo`, `tiffset`, `exiftool`, ImageMagick, Kakadu.
 
 # DLXSCompressor
@@ -32,7 +35,7 @@ Further compresses JP2 files into bitonal TIFFs and renames JP2s with a "p" pref
 * Runs fixity check with SHA checksums of each file in `source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
 
 # GenerateChecksums
-This is only for the process config. It creates `checksum.md5` files for the files in the Item directory
+This is only for the non-vendor configs. It creates `checksum.md5` files for the files in the Item directory
 
 # ChecksumCheck
 This is only for the vendor config. It verifies that the `checksum.md5` file in the item directory is correct for the images in the directory.
