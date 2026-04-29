@@ -4,13 +4,15 @@
 * Run well-formedness check on each objid (for non-DLXS objects this is a Luhn check).
 * Iterates each objid directory checking for unknown (non-ignorable, non-deletable, non-image) files or directories. TIFF and JP2 files must conform to 8.3 lowercase naming convention.
 * Bails out if an error is detected at this point.
-* Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
 # Image Validator
 Iterates all TIFF and JP2 files in the shipment, making sure bits per sample, samples per pixel, and resolution are according to spec.
 
 # Pagination Check
 Detect skipped and (shouldn’t happen) duplicate pagination.
+
+# Create Source Directory
+* Creates and populates `source` directory -- if it doesn’t exist already -- for image masters.
 
 # Tagger
 Uses the external `tiffset` program (via `lib/tiff.rb`) to add metadata to all TIFF files in the shipment.
@@ -28,3 +30,12 @@ Further compresses JP2 files into bitonal TIFFs and renames JP2s with a "p" pref
 * Runs JHOVE against each objid (config key `feed_validate_script` points to the Perl code in the [HathiTrust `feed` repo](https://github.com/hathitrust/feed)).
 * Checks `shipment.metadata[:initial_barcodes]` objid list to make sure nothing was deleted in the course of processing.
 * Runs fixity check with SHA checksums of each file in `source` against shipment metadata (from `Preflight`) for added/removed/modified source files.
+
+# GenerateChecksums
+This takes creates `checksum.md5` files for the files in the Item directory
+
+# ChecksumCheck
+This is only for the vendor config. It verifies that the `checksum.md5` file in the item directory is correct for the images in the directory.
+
+# GenerateQC
+This is only for the vendor config. It copies a random set of 10 images (or all images if it's less than 10) to the QC folder in the QC_DIR environment variable.
