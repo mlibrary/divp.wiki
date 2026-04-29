@@ -1,1 +1,1 @@
-Welcome to the rsvp wiki!
+Welcome to the DIVP wiki!
